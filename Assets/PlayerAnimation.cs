@@ -1,27 +1,29 @@
+
 using UnityEngine;
 
 public class stickman : MonoBehaviour
 {
+    [Header("Sprites")]
     public Sprite idleSprite;
     public Sprite walkSprite;
     public Sprite runSprite;
     public Sprite jumpSprite;
+    public Sprite dashSprite;
 
+    [Header("Ground Check")]
     public Transform groundCheck;
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
 
-    private Rigidbody2D rb;
     private SpriteRenderer sr;
+    private PlayerMovement playerMovement;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        playerMovement = GetComponent<PlayerMovement>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         float moveInput = Input.GetAxisRaw("Horizontal");
@@ -38,11 +40,19 @@ public class stickman : MonoBehaviour
         else if (moveInput > 0)
             sr.flipX = false;
 
-        // Choose the picture
+        // Dash animation
+        if (playerMovement != null && playerMovement.isDashing)
+        {
+            sr.sprite = dashSprite;
+            return;
+        }
+
+        // Jump animation
         if (!isGrounded)
         {
             sr.sprite = jumpSprite;
         }
+        // Walk or run animation
         else if (Mathf.Abs(moveInput) > 0.01f)
         {
             if (Input.GetKey(KeyCode.LeftShift))
@@ -50,6 +60,7 @@ public class stickman : MonoBehaviour
             else
                 sr.sprite = walkSprite;
         }
+        // Idle animation
         else
         {
             sr.sprite = idleSprite;
