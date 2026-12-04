@@ -161,6 +161,11 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  maxJumps: 2
+  dashSpeed: 20
+  dashDuration: 0.2
+  dashCooldown: 1
+  isDashing: 0
 --- !u!114 &460527650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -326,8 +331,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::stickman
   idleSprite: {fileID: -2706503420777200734, guid: 7d0f226d63f96f045a39cc19182dc17b, type: 3}
   walkSprite: {fileID: 8521658464897448786, guid: 06850daf0b912554faed058c21499733, type: 3}
-  runSprite: {fileID: 4944230376442633554, guid: f1afad15b67638d4da09430148cbbdda, type: 3}
+  runSprite: {fileID: -2851314642530135755, guid: a41e7cc11c95c89468817f189e2d1781, type: 3}
   jumpSprite: {fileID: -376739720479216299, guid: 05e9e78c1f3d35b438356a076ffeefa2, type: 3}
+  dashSprite: {fileID: 4944230376442633554, guid: f1afad15b67638d4da09430148cbbdda, type: 3}
   groundCheck: {fileID: 696439996}
   groundCheckRadius: 0.2
   groundLayer:
