@@ -1119,7 +1119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbyssalDays.AbilityLoadoutManager
   playerMovement: {fileID: 460527649}
   grapplePull: {fileID: 460527658}
-  defaultMaxJumps: 2
+  defaultMaxJumps: 1
   attackSkillKey: 101
   equippedPassive: {fileID: 0}
   equippedAttackSkill: {fileID: 0}
