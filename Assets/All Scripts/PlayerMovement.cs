@@ -2,8 +2,6 @@
 using System.Collections;
 using UnityEngine;
 
-namespace AbyssalDays
-{
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
@@ -30,7 +28,6 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private SpriteRenderer sr;
-    private GrapplePull2D grapplePull;
 
     private float moveInput;
     private bool isSprinting;
@@ -40,7 +37,6 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
-        grapplePull = GetComponent<GrapplePull2D>();
 
         jumpsRemaining = maxJumps;
     }
@@ -96,8 +92,8 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (isDashing || (grapplePull != null && grapplePull.isGrappling))
-         return;
+        if (isDashing)
+            return;
 
         float currentSpeed = isSprinting
             ? sprintSpeed
@@ -134,19 +130,4 @@ public class PlayerMovement : MonoBehaviour
 
         canDash = true;
     }
-
-    public void SetMaxJumps(int newMaxJumps)
-{
-    maxJumps = Mathf.Max(1, newMaxJumps);
-
-    if (jumpsRemaining > maxJumps)
-    {
-        jumpsRemaining = maxJumps;
-    }
-    else if (isGrounded)
-    {
-        jumpsRemaining = maxJumps;
-    }
-}
-}
 }

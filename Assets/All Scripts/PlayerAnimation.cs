@@ -1,7 +1,6 @@
 
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))]
 public class stickman : MonoBehaviour
 {
     [Header("Sprites")]
@@ -17,12 +16,12 @@ public class stickman : MonoBehaviour
     public LayerMask groundLayer;
 
     private SpriteRenderer sr;
-    private AbyssalDays.PlayerMovement playerMovement;
+    private PlayerMovement playerMovement;
 
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
-        playerMovement = GetComponent<AbyssalDays.PlayerMovement>();
+        playerMovement = GetComponent<PlayerMovement>();
     }
 
     void Update()
