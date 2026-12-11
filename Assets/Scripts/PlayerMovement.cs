@@ -4,6 +4,8 @@ using UnityEngine;
 
 namespace AbyssalDays
 {
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(SpriteRenderer))]
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
@@ -97,7 +99,7 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         if (isDashing || (grapplePull != null && grapplePull.isGrappling))
-         return;
+            return;
 
         float currentSpeed = isSprinting
             ? sprintSpeed
@@ -136,17 +138,17 @@ public class PlayerMovement : MonoBehaviour
     }
 
     public void SetMaxJumps(int newMaxJumps)
-{
-    maxJumps = Mathf.Max(1, newMaxJumps);
+    {
+        this.maxJumps = Mathf.Max(1, newMaxJumps);
 
-    if (jumpsRemaining > maxJumps)
-    {
-        jumpsRemaining = maxJumps;
+        if (jumpsRemaining > this.maxJumps)
+        {
+            jumpsRemaining = this.maxJumps;
+        }
+        else if (isGrounded)
+        {
+            jumpsRemaining = this.maxJumps;
+        }
     }
-    else if (isGrounded)
-    {
-        jumpsRemaining = maxJumps;
-    }
-}
 }
 }
