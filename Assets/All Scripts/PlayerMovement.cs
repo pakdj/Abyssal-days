@@ -1,0 +1,133 @@
+
+using System.Collections;
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    [Header("Movement")]
+    public float moveSpeed = 5f;
+    public float sprintSpeed = 8f;
+    public float jumpForce = 12f;
+
+    [Header("Ground Check")]
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.2f;
+    public LayerMask groundLayer;
+
+    [Header("Double Jump")]
+    public int maxJumps = 2;
+    private int jumpsRemaining;
+
+    [Header("Dash")]
+    public float dashSpeed = 20f;
+    public float dashDuration = 0.2f;
+    public float dashCooldown = 1f;
+
+    public bool isDashing;
+    private bool canDash = true;
+
+    private Rigidbody2D rb;
+    private SpriteRenderer sr;
+
+    private float moveInput;
+    private bool isSprinting;
+    private bool isGrounded;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        sr = GetComponent<SpriteRenderer>();
+
+        jumpsRemaining = maxJumps;
+    }
+
+    void Update()
+    {
+        // Stop normal movement input while dashing
+        if (isDashing)
+            return;
+
+        // Left and right movement
+        moveInput = Input.GetAxisRaw("Horizontal");
+
+        // Sprint
+        isSprinting = Input.GetKey(KeyCode.LeftShift);
+
+        // Face left or right
+        if (moveInput < 0)
+            sr.flipX = true;
+        else if (moveInput > 0)
+            sr.flipX = false;
+
+        // Check if player is touching the ground
+        isGrounded = Physics2D.OverlapCircle(
+            groundCheck.position,
+            groundCheckRadius,
+            groundLayer
+        );
+
+        // Reset jumps when touching the ground
+        if (isGrounded)
+        {
+            jumpsRemaining = maxJumps;
+        }
+
+        // Jump and double jump
+        if (Input.GetKeyDown(KeyCode.Space) && jumpsRemaining > 0)
+        {
+            rb.linearVelocity = new Vector2(
+                rb.linearVelocity.x,
+                jumpForce
+            );
+
+            jumpsRemaining--;
+        }
+
+        // Dash
+        if (Input.GetKeyDown(KeyCode.Q) && canDash)
+        {
+            StartCoroutine(Dash());
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (isDashing)
+            return;
+
+        float currentSpeed = isSprinting
+            ? sprintSpeed
+            : moveSpeed;
+
+        rb.linearVelocity = new Vector2(
+            moveInput * currentSpeed,
+            rb.linearVelocity.y
+        );
+    }
+
+    private IEnumerator Dash()
+    {
+        canDash = false;
+        isDashing = true;
+
+        float originalGravity = rb.gravityScale;
+        rb.gravityScale = 0f;
+
+        // Dash in the direction the player faces
+        float dashDirection = sr.flipX ? -1f : 1f;
+
+        rb.linearVelocity = new Vector2(
+            dashDirection * dashSpeed,
+            0f
+        );
+
+        yield return new WaitForSeconds(dashDuration);
+
+        rb.gravityScale = originalGravity;
+        isDashing = false;
+
+        yield return new WaitForSeconds(dashCooldown);
+
+        canDash = true;
+    }
+}
