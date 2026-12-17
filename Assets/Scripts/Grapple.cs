@@ -19,6 +19,7 @@ namespace AbyssalDays
 
         [Header("Debug")]
         public bool showDebugRay = true;
+        public bool debugLogs = true;
 
         public bool isGrappling;
 
@@ -42,15 +43,16 @@ namespace AbyssalDays
 
         void Update()
         {
-            if (movement != null && movement.isDashing)
-                return;
-
             if (showDebugRay && Camera.main != null)
             {
                 Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                mouseWorld.z = 0f;
                 Vector2 aimDir = ((Vector2)mouseWorld - rb.position).normalized;
                 Debug.DrawRay(rb.position + aimDir * 0.15f, aimDir * maxDistance, Color.cyan);
             }
+
+            if (movement != null && movement.isDashing)
+                return;
 
             if (Input.GetMouseButtonDown(0))
             {
@@ -95,22 +97,34 @@ namespace AbyssalDays
         private void TryStartGrapple()
         {
             if (!isGrappleEquipped)
+            {
+                if (debugLogs) Debug.Log("Grapple blocked: isGrappleEquipped is false.");
                 return;
+            }
 
             if (Camera.main == null)
+            {
+                if (debugLogs) Debug.LogWarning("Grapple blocked: Camera.main is null (tag your camera as MainCamera).");
                 return;
+            }
 
             Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            mouseWorld.z = 0f;
             Vector2 aimDir = ((Vector2)mouseWorld - rb.position).normalized;
             Vector2 origin = rb.position + aimDir * 0.15f;
 
             RaycastHit2D hit = Physics2D.Raycast(origin, aimDir, maxDistance, grappleLayers);
             if (hit.collider == null)
+            {
+                if (debugLogs) Debug.Log($"Grapple missed: no collider hit on grappleLayers within {maxDistance}m.");
                 return;
+            }
 
             grapplePoint = hit.point;
             isGrappling = true;
             rb.gravityScale = 0f;
+
+            if (debugLogs) Debug.Log($"Grapple hit {hit.collider.name} at {grapplePoint}.");
 
             if (lineRenderer != null)
             {

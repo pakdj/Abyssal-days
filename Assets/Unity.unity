@@ -347,7 +347,7 @@ GameObject:
   - component: {fileID: 137940501}
   m_Layer: 0
   m_Name: Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2892,7 +2892,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 4618194451499138589, guid: 6bec035e667f4944db28f591d230c063, type: 3}
   firePoint: {fileID: 1542835864}
   detectionRange: 6
-  fireRate: 0.2
+  fireRate: 1
 --- !u!1 &1698730211
 GameObject:
   m_ObjectHideFlags: 0
@@ -3042,6 +3042,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 381515464110350046, guid: 15f1e1cc5cd25e642aac204b701c13b0, type: 3}
       propertyPath: isGrappling
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 381515464110350046, guid: 15f1e1cc5cd25e642aac204b701c13b0, type: 3}
+      propertyPath: isGrappleEquipped
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 381515464110350046, guid: 15f1e1cc5cd25e642aac204b701c13b0, type: 3}
