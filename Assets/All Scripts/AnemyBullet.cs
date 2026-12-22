@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnemyBullet : MonoBehaviour
@@ -9,11 +8,6 @@ public class EnemyBullet : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 direction;
 
-    void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-    }
-
     public void SetDirection(Vector2 newDirection)
     {
         direction = newDirection.normalized;
@@ -21,22 +15,27 @@ public class EnemyBullet : MonoBehaviour
 
     void Start()
     {
+        rb = GetComponent<Rigidbody2D>();
+
         rb.linearVelocity = direction * speed;
+
         Destroy(gameObject, 5f);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (other.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player"))
         {
-            PlayerHealth health = other.GetComponent<PlayerHealth>();
+            PlayerHealth health =
+                collision.gameObject.GetComponent<PlayerHealth>();
 
             if (health != null)
             {
                 health.TakeDamage(damage);
             }
-
-            Destroy(gameObject);
         }
+
+        // Destroy bullet after hitting anything
+        Destroy(gameObject);
     }
 }
