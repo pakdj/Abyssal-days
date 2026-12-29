@@ -1190,6 +1190,7 @@ MonoBehaviour:
   unlockedAbilities:
   - {fileID: 11400000, guid: ccc415c919ecb394587c780285406094, type: 2}
   - {fileID: 11400000, guid: be2a764161cc11c43a34687b03f036cc, type: 2}
+  - {fileID: 11400000, guid: 0e647aaa0a40778429ed49ddfdd727b2, type: 2}
   inventorySlots:
   - {fileID: 1190176813}
   - {fileID: 645336676}
@@ -3062,7 +3063,7 @@ PrefabInstance:
       objectReference: {fileID: 1455434429}
     - target: {fileID: 6365785925597290255, guid: 15f1e1cc5cd25e642aac204b701c13b0, type: 3}
       propertyPath: defaultMaxJumps
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7186348522844542408, guid: 15f1e1cc5cd25e642aac204b701c13b0, type: 3}
       propertyPath: m_Name
@@ -3111,6 +3112,14 @@ PrefabInstance:
     - target: {fileID: 7854761857099674634, guid: 15f1e1cc5cd25e642aac204b701c13b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782471135543000329, guid: 15f1e1cc5cd25e642aac204b701c13b0, type: 3}
+      propertyPath: maxJumps
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782471135543000329, guid: 15f1e1cc5cd25e642aac204b701c13b0, type: 3}
+      propertyPath: flashStepSpeedMultiplier
+      value: 3.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

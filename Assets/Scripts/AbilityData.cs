@@ -14,7 +14,7 @@ public enum AbilityType
     TripleJump,
     GrapplePull,
     // Add future passives or attack skills here:
-    // FlashStep,
+    FlashStep,
     // SwordDash,
     // SwordSpite,
     // SwordLunge,

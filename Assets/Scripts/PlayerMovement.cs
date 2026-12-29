@@ -26,6 +26,13 @@ namespace AbyssalDays
         public float dashDuration = 0.2f;
         public float dashCooldown = 1f;
 
+        [Header("Flash Step Passive")]
+        public float flashStepSpeedMultiplier = 2f;
+        public float flashStepDuration = 1.25f;
+        public float flashStepCooldown = 2f;
+        public bool isFlashStepping;
+        private bool hasFlashStep;
+
         public bool isDashing;
         private bool canDash = true;
 
@@ -97,10 +104,13 @@ namespace AbyssalDays
                 jumpsRemaining--;
             }
 
-            // Dash
+            // Dash or Flash Step (when passive is equipped)
             if (Input.GetKeyDown(KeyCode.Q) && canDash)
             {
-                StartCoroutine(Dash());
+                if (hasFlashStep)
+                    StartCoroutine(FlashStep());
+                else
+                    StartCoroutine(Dash());
             }
         }
 
@@ -109,9 +119,8 @@ namespace AbyssalDays
             if (isDashing || (grapplePull != null && grapplePull.isGrappling))
                 return;
 
-            float currentSpeed = isSprinting
-                ? sprintSpeed
-                : moveSpeed;
+            float baseSpeed = isSprinting ? sprintSpeed : moveSpeed;
+            float currentSpeed = isFlashStepping ? baseSpeed * flashStepSpeedMultiplier : baseSpeed;
 
             rb.linearVelocity = new Vector2(
                 moveInput * currentSpeed,
@@ -143,6 +152,37 @@ namespace AbyssalDays
             yield return new WaitForSeconds(dashCooldown);
 
             canDash = true;
+        }
+
+        private IEnumerator FlashStep()
+        {
+            canDash = false;
+            isFlashStepping = true;
+
+            // Optional brief burst nudge in facing direction on activation
+            if (Mathf.Approximately(moveInput, 0f))
+            {
+                float dir = sr.flipX ? -1f : 1f;
+                rb.linearVelocity = new Vector2(dir * (moveSpeed * flashStepSpeedMultiplier), rb.linearVelocity.y);
+            }
+
+            yield return new WaitForSeconds(flashStepDuration);
+
+            isFlashStepping = false;
+
+            yield return new WaitForSeconds(flashStepCooldown);
+
+            canDash = true;
+        }
+
+        public void SetFlashStepEquipped(bool equipped)
+        {
+            hasFlashStep = equipped;
+
+            if (!equipped)
+            {
+                isFlashStepping = false;
+            }
         }
 
         public void SetMaxJumps(int newMaxJumps)
